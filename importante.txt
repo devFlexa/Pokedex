@@ -1,0 +1,109 @@
+O HTTP (HyperText Transfer Protocol) é o protocolo que permite a comunicação entre o front-end e o back-end de uma aplicação web.
+
+Front-end: É a parte da aplicação que o usuário vê e interage, composta por HTML, CSS e JavaScript. Ele envia requisições HTTP para o back-end quando o usuário realiza ações, como preencher um formulário ou clicar em um botão.
+
+Back-end: É o servidor que processa as requisições, acessa bancos de dados e retorna respostas ao front-end via HTTP. Pode ser desenvolvido em linguagens como C#, Python, Java, entre outras.
+
+O HTTP, portanto, atua como a ponte que permite a troca de dados entre o front-end e o back-end, garantindo o funcionamento dinâmico da aplicação.
+
+
+Requisição HTTP - PATCH PARAM E QUERY STRING:
+
+URL: https://pokeapi.co/api/v2/pokemon
+${IP}/${patch = caminho de identificação do recurso}
+
+QUERY STRING
+URL: https://pokeapi.co/api/v2/pokemon?type=grass&name=i
+
+OLHANDO: ?type=grass&name=i
+type = grass
+name = i
+
+https://pokeapi.co/api/v2/pokemon?limit=100000&offset=0
+
+
+IP: https://pokeapi.co (na verdade é um dominio onde o dns converte para um endereço de ip (ex: 127.0.0.1:8080))
+PATCH: api/v2/pokemon (Em resumo é o que estou especificando de pedido do IP)
+
+REQUEST HEADERS:
+content-type: aplication/json
+REQUEST BODY E STATUS CODE
+{
+  "name":"teste"
+}
+
+Esses são os principais métodos HTTP usados na comunicação entre o front-end e o back-end, geralmente em APIs REST. Cada um tem uma finalidade específica:
+
+GET: Utilizado para buscar dados do servidor. Não altera nada, apenas recupera informações.
+📌 Exemplo: Buscar uma lista de usuários (GET /users)
+
+POST: Usado para criar novos recursos no servidor. Envia dados no corpo da requisição.
+📌 Exemplo: Criar um novo usuário (POST /users)
+
+PUT: Atualiza completamente um recurso, sobrescrevendo seus dados.
+📌 Exemplo: Atualizar todos os dados de um usuário (PUT /users/1)
+
+PATCH: Atualiza parcialmente um recurso, alterando apenas os campos enviados.
+📌 Exemplo: Alterar apenas o e-mail de um usuário (PATCH /users/1)
+
+DELETE: Remove um recurso do servidor.
+📌 Exemplo: Excluir um usuário (DELETE /users/1)
+
+Esses métodos seguem o padrão CRUD (Create, Read, Update, Delete), essencial para a manipulação de dados em APIs. 🚀
+
+PADRÃO REST MAIS POPULAR - MÉTODO DEFINE RELAÇÃO
+
+
+Exemplos práticos de cada método HTTP usando JavaScript com Fetch API, que são comuns em aplicações web para comunicação com APIs.
+
+1️⃣ GET – Buscar dados
+Busca a lista de usuários do servidor.
+
+fetch('https://api.exemplo.com/users')
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error('Erro:', error));
+
+2️⃣ POST – Criar um novo recurso
+Envia um novo usuário para o servidor.
+
+fetch('https://api.exemplo.com/users', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ nome: 'João', email: 'joao@email.com' })
+})
+  .then(response => response.json())
+  .then(data => console.log('Usuário criado:', data))
+  .catch(error => console.error('Erro:', error));
+
+
+3️⃣ PUT – Atualizar um recurso (sobrescrevendo)
+Atualiza todos os dados do usuário com ID 1.
+fetch('https://api.exemplo.com/users/1', {
+  method: 'PUT',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ nome: 'João Silva', email: 'joao.silva@email.com' })
+})
+  .then(response => response.json())
+  .then(data => console.log('Usuário atualizado:', data))
+  .catch(error => console.error('Erro:', error));
+
+4️⃣ PATCH – Atualizar um recurso parcialmente
+Altera apenas o e-mail do usuário com ID 1.
+fetch('https://api.exemplo.com/users/1', {
+  method: 'PATCH',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ email: 'novo.email@email.com' })
+})
+  .then(response => response.json())
+  .then(data => console.log('Usuário atualizado:', data))
+  .catch(error => console.error('Erro:', error));
+
+
+5️⃣ DELETE – Remover um recurso
+Remove o usuário com ID 1 do servidor.
+fetch('https://api.exemplo.com/users/1', {
+  method: 'DELETE'
+})
+  .then(response => console.log('Usuário deletado com sucesso'))
+  .catch(error => console.error('Erro:', error));
